@@ -14,7 +14,6 @@ COPY ./Scripts/install-deps.sh .
 RUN bash install-deps.sh
 RUN python3 -m pip install --force-reinstall --break-system-packages "yt-dlp[default]"
 ADD https://deno.land/install.sh install-deno.sh
-RUN apt-get update && apt-get install --no-install-recommends -y unzip curl
 RUN bash install-deno.sh -y
 ENV PATH="/root/.deno/bin:$PATH"
 ENTRYPOINT [ "dotnet", "TelegramVideoBot.dll" ]
